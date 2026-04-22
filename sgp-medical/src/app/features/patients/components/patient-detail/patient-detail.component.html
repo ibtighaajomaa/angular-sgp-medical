@@ -1,0 +1,80 @@
+<div class="detail-container" *ngIf="patient">
+  <div class="detail-header">
+    <div class="patient-summary">
+      <div class="avatar">{{ patient.nom[0] }}{{ patient.prenom[0] }}</div>
+      <div class="info">
+        <h1>{{ patient.nom }} {{ patient.prenom }}</h1>
+        <p>{{ patient.dateNaissance | age }} ans • {{ patient.sexe === 'M' ? 'Masculin' : 'Féminin' }} • INS: {{ patient.ins | insFormat }}</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" [routerLink]="['/patients', patient.id, 'modifier']">Modifier le Dossier</button>
+      <button class="btn-primary">Consultation Rapide</button>
+    </div>
+  </div>
+
+  <nav class="detail-tabs">
+    <button [class.active]="activeTab === 'dossier'" (click)="setTab('dossier')">Dossier Clinique</button>
+    <button [class.active]="activeTab === 'constantes'" (click)="setTab('constantes')">Constantes Vitales</button>
+    <button [class.active]="activeTab === 'ordonnances'" (click)="setTab('ordonnances')">Ordonnances</button>
+    <button [class.active]="activeTab === 'examens'" (click)="setTab('examens')">Examens & Labo</button>
+  </nav>
+
+  <div class="tab-content" [ngSwitch]="activeTab">
+    <!-- DOSSIER -->
+    <div *ngSwitchCase="'dossier'" class="tab-pane">
+      <div class="content-grid">
+        <div class="card">
+          <h3>Antécédents Médicaux</h3>
+          <ul>
+            <li *ngFor="let a of patient.antecedents">{{ a }}</li>
+            <li *ngIf="patient.antecedents.length === 0" class="muted">Aucun antécédent déclaré</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Allergies & Intolérances</h3>
+          <div *ngFor="let a of patient.allergies" class="allergy-item" [class]="a.severite">
+            <span class="substance">{{ a.substance }}</span>
+            <span class="reaction">{{ a.reaction }}</span>
+          </div>
+          <div *ngIf="patient.allergies.length === 0" class="muted">Aucune allergie connue</div>
+        </div>
+        <div class="card full-width">
+          <h3>Traitements en Cours</h3>
+          <div class="treatments">
+            <div *ngFor="let t of patient.traitementEnCours" class="treatment-tag">{{ t }}</div>
+            <div *ngIf="patient.traitementEnCours.length === 0" class="muted">Aucun traitement actif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSTANTES (Mockup) -->
+    <div *ngSwitchCase="'constantes'" class="tab-pane">
+        <div class="vitals-dashboard">
+            <div class="vital-card">
+                <span class="v-label">Tension Artérielle</span>
+                <span class="v-value">120 / 80 <small>mmHg</small></span>
+                <span class="v-status ok">Stable</span>
+            </div>
+            <div class="vital-card">
+                <span class="v-label">Saturation O2</span>
+                <span class="v-value">98 <small>%</small></span>
+                <span class="v-status ok">Stable</span>
+            </div>
+            <div class="vital-card">
+                <span class="v-label">Fréq. Cardiaque</span>
+                <span class="v-value">72 <small>bpm</small></span>
+                <span class="v-status ok">Normal</span>
+            </div>
+        </div>
+        <div class="vitals-chart-placeholder">
+            [ Graphique de l'évolution des constantes ]
+        </div>
+    </div>
+
+    <div *ngSwitchDefault class="tab-pane empty">
+        <p>Plus d'informations sur les {{ activeTab }} bientôt disponibles sur la plateforme SGP.</p>
+    </div>
+  </div>
+</div>

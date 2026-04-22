@@ -1,0 +1,35 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="icon">🏥</div>
+      <h1>SGP Médical</h1>
+    </div>
+
+    <nav class="main-nav">
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span class="nav-icon">📊</span> Tableau de bord
+      </a>
+      <a routerLink="/patients" routerLinkActive="active">
+        <span class="nav-icon">👥</span> Patients
+      </a>
+      <a routerLink="/consultations" routerLinkActive="active">
+        <span class="nav-icon">🩺</span> Consultations
+      </a>
+      <a routerLink="/ordonnances" routerLinkActive="active">
+        <span class="nav-icon">💊</span> Ordonnances
+      </a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="user-info">
+        <span class="username">Dr. Sabri BARBARIA</span>
+        <span class="role">Médecin Référent</span>
+      </div>
+      <button class="logout-btn">🚪</button>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

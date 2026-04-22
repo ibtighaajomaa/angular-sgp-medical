@@ -1,0 +1,75 @@
+.patient-list-container {
+  padding: 24px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .title {
+      h1 { margin: 0; color: #1e293b; font-size: 1.8rem; }
+      .count { color: #64748b; font-size: 0.9rem; margin-top: 4px; }
+    }
+
+    .actions {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+
+        .search-box {
+          position: relative;
+          input {
+            padding: 10px 16px 10px 40px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            width: 300px;
+            outline: none;
+            transition: border 0.2s;
+            &:focus { border-color: #3498db; }
+          }
+          &::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0.5;
+          }
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            &:hover { background: #2980b9; }
+        }
+    }
+  }
+
+  .patients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px;
+    background: white;
+    border-radius: 12px;
+    color: #64748b;
+    border: 2px dashed #e2e8f0;
+  }
+}

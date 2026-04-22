@@ -1,0 +1,125 @@
+.form-container {
+  padding: 48px 24px;
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  .form-card {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+
+    header {
+      margin-bottom: 32px;
+      h1 { margin: 0; color: #1e293b; font-size: 1.8rem; }
+      p { margin-top: 8px; color: #64748b; font-size: 0.95rem; }
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #f1f5f9;
+
+      .section-title {
+        font-size: 1.1rem;
+        color: #334155;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        &::before { content: ''; width: 4px; height: 16px; background: #3498db; border-radius: 2px; }
+      }
+    }
+
+    .grid-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      .full-width { grid-column: span 2; }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: #64748b; font-weight: 500; }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+        &:focus { border-color: #3498db; box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1); }
+        &.ng-invalid.ng-touched { border-color: #ef4444; }
+      }
+      .error { color: #ef4444; font-size: 0.75rem; margin-top: 4px; font-weight: 500; }
+    }
+
+    .dynamic-list {
+      label { display: block; margin-bottom: 12px; font-size: 0.85rem; color: #64748b; font-weight: 500; }
+      .list-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+        input { flex: 1; }
+        .btn-remove {
+          background: #fee2e2;
+          color: #ef4444;
+          border: none;
+          width: 38px;
+          height: 38px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 1.2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          &:hover { background: #fecaca; }
+        }
+      }
+      .btn-add {
+        background: #f1f5f9;
+        border: 1px dashed #cbd5e1;
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        color: #475569;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        &:hover { background: #e2e8f0; }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 24px;
+      button {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.2s;
+        border: none;
+        &:active { transform: translateY(2px); }
+      }
+      .btn-back { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+      .btn-save {
+        background: #3498db;
+        color: white;
+        &:disabled { background: #94a3b8; cursor: not-allowed; }
+        &:not(:disabled):hover { background: #2980b9; box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); }
+      }
+    }
+  }
+}

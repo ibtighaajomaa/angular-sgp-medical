@@ -1,0 +1,142 @@
+.patient-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-left: 6px solid #ccc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  &.urgency-vert { border-left-color: #27ae60; background: linear-gradient(135deg, white 0%, #f1fef5 100%); }
+  &.urgency-jaune { border-left-color: #f1c40f; background: linear-gradient(135deg, white 0%, #fffbe6 100%); }
+  &.urgency-orange { border-left-color: #e67e22; background: linear-gradient(135deg, white 0%, #fff5eb 100%); }
+  &.urgency-rouge { border-left-color: #e74c3c; background: linear-gradient(135deg, white 0%, #fef1f0 100%); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .avatar-badge {
+      position: relative;
+      .initials {
+        width: 48px;
+        height: 48px;
+        background: #3498db;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+      .status-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        &.actif { background: #27ae60; }
+        &.inactif { background: #95a5a6; }
+        &.decede { background: #2c3e50; }
+      }
+    }
+
+    .patient-info {
+      flex: 1;
+      .name {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #2c3e50;
+      }
+      .secondary-info {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+      }
+    }
+
+    .urgency-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      &.vert { background: rgba(39, 174, 96, 0.1); color: #27ae60; }
+      &.jaune { background: rgba(241, 196, 15, 0.1); color: #f1c40f; }
+      &.orange { background: rgba(230, 126, 34, 0.1); color: #e67e22; }
+      &.rouge { background: rgba(231, 76, 60, 0.1); color: #e74c3c; animation: pulse 2s infinite; }
+    }
+  }
+
+  .card-body {
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      .label { color: #7f8c8d; }
+      .value { color: #2c3e50; font-weight: 500; font-family: 'Courier New', monospace; }
+      .highlightred { color: #e74c3c; font-weight: 600; }
+    }
+    .blood-group {
+      position: absolute;
+      top: 10px;
+      right: -20px;
+      background: #34495e;
+      color: white;
+      padding: 2px 30px;
+      transform: rotate(45deg);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+
+    button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-urgency {
+      background: #e74c3c;
+      color: white;
+      &:hover { background: #c0392b; }
+    }
+
+    .btn-detail {
+        background: #f8f9fa;
+        color: #2c3e50;
+        &:hover { background: #e9ecef; }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}

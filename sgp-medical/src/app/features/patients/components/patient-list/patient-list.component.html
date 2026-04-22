@@ -1,0 +1,30 @@
+<div class="patient-list-container">
+  <div class="list-header">
+    <div class="title">
+      <h1>Dossiers Patients</h1>
+      <span class="count">{{ patients.length }} total</span>
+    </div>
+    <div class="actions">
+      <div class="search-box">
+        <input type="text" placeholder="Rechercher par nom, INS..." />
+      </div>
+      <button class="btn-primary" (click)="router.navigate(['/patients/nouveau'])">
+        + Nouveau Patient
+      </button>
+    </div>
+  </div>
+
+  <div class="patients-grid">
+    <app-patient-card
+      *ngFor="let p of patients; trackBy: trackByPatientId"
+      [patient]="p"
+      [showSensitiveData]="showSensitiveData"
+      (patientSelected)="onPatientSelected($event)"
+      (urgenceSignalee)="onUrgence($event)"
+    ></app-patient-card>
+
+    <div class="empty-state" *ngIf="patients.length === 0">
+      <p>Aucun patient trouvé correspondant aux critères.</p>
+    </div>
+  </div>
+</div>

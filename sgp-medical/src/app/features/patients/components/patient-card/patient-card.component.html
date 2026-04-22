@@ -1,0 +1,41 @@
+<div class="patient-card" [class]="'urgency-' + patient.niveauUrgence" (click)="selectionnerPatient()">
+  <div class="card-header">
+    <div class="avatar-badge">
+      <div class="initials">{{ initialles }}</div>
+      <div class="status-indicator" [class]="patient.statut"></div>
+    </div>
+    <div class="patient-info">
+      <h3 class="name">{{ patient.nom }} {{ patient.prenom }}</h3>
+      <p class="secondary-info">
+        {{ patient.dateNaissance | age }} ans • 
+        {{ patient.sexe === 'M' ? 'Homme' : 'Femme' }}
+      </p>
+    </div>
+    <div class="urgency-badge" [class]="patient.niveauUrgence">
+      {{ patient.niveauUrgence | uppercase }}
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="info-row">
+      <span class="label">INS :</span>
+      <span class="value">{{ patient.ins | insFormat:!showSensitiveData }}</span>
+    </div>
+    <div class="info-row" *ngIf="patient.allergies.length > 0">
+      <span class="label">⚠️ Allergies :</span>
+      <span class="value highlightred">{{ patient.allergies.length }}</span>
+    </div>
+    <div class="blood-group" *ngIf="patient.groupeSanguin">
+      <span class="blood-type">{{ patient.groupeSanguin }}</span>
+    </div>
+  </div>
+
+  <div class="card-footer" (click)="$event.stopPropagation()">
+    <button class="btn-urgency" (click)="signalerUrgence('Alerte manuelle')">
+      URGENCE
+    </button>
+    <button class="btn-detail" (click)="selectionnerPatient()">
+      Dossier Patient
+    </button>
+  </div>
+</div>
